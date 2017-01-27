@@ -4,8 +4,27 @@
 
 ## Solution?
 
-- What if you could download a package, say `clustr`, then in a directory, place the files you want the cluster to access.
-- Push repo to github
-- Cluster downloads `clustr` to remote network share
-- Both local machine and network share are identical...
-- `do_fun_stuff()`
+- `clustr` should be a _dumb_ package i.e. it should just provide the interface to the clustr (wrapper for `dide-win`)
+- Ideally, all the functions that the cluster needs to run will be in a package that is loaded remotely
+
+- In this instance, the cluster should download `CascadeDashboard` which should have in its `R/` the functions that will be called
+
+- Then, all we do is have like `clustr::submit()`
+
+```R
+
+# So a simple set of functions for clustr
+
+# login to dide-win
+# mount network share
+# return queue
+clustr::login()
+
+# umount network share
+clustr::logout()
+
+# submit job to cluster
+# return job_id
+clustr::submit()
+
+```
