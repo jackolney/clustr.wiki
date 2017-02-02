@@ -27,4 +27,19 @@ clustr::logout()
 # return job_id
 clustr::submit()
 
+
+#####
+
+# What about?
+# goal of minimal setup for the user...
+# didewin and clustr should do all the hard work
+clustr::login(
+    remotewd = "/tmp/jjo11/clustr",
+    sources = c("some_sources"),
+    packages = c("some_packages"),
+    cluster = c("MRC","DIDE"),
+    log = TRUE
+)
+
 ```
+
